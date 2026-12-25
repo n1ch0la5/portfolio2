@@ -203,12 +203,11 @@ export default function LivingKoiPondArticle() {
             house.
           </p>
           <p>
-            I’m a web developer, not a graphics programmer or an artist. I set
-            the direction, made the calls on how the pond should look and
-            behave, and judged the builds on my own TV, which is where I caught
-            the bugs below. I worked with Claude, an AI, throughout: it helped
-            me research the platform and plan the approach, and it wrote the
-            Blender scripts and the app’s code.
+            I’m a web developer, not a graphics programmer or an artist. I
+            designed Living Koi Pond and built it with Claude, an AI coding
+            tool, which I used to help write the Blender scripts and the code. I
+            mocked up the look and tested build after build on my own TV until
+            the fish stopped breaking.
           </p>
 
           <H2>The constraint</H2>
