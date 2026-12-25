@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 // not to index it. Share the URL directly with site owners.
 
 // Paste your real links here. Until then, every button falls back to email.
-const BOOKING_URL = ""; // e.g. Calendly link for the free checkup
+const BOOKING_URL = "https://cal.com/nick-johnson-onaclw/15min"; // free checkup booking
 const FIXUP_URL = ""; // Stripe Payment Link: Site Fix-up
 const CARE_URL = ""; // Stripe Payment Link: Site Care, monthly
 const CARE_YEARLY_URL = ""; // Stripe Payment Link: Site Care, yearly
@@ -206,8 +206,7 @@ export default function CarePage() {
               Three ways to work together
             </h2>
             <p className="mb-10 max-w-2xl text-gray-400">
-              I've been building and running websites for 17 years, including
-              ten years looking after a company's ad-supported sites and keeping
+              I build and run websites for a living, and spent ten years looking after a company's ad-supported sites and keeping
               their AdSense money coming in. Most sites should start with the
               fix-up.
             </p>
