@@ -56,7 +56,6 @@ const links = {
   dragonfly: "https://arxiv.org/pdf/physics/0404041",
   fireflies:
     "https://news.ncsu.edu/2019/07/how-fireflies-glow-and-what-signals-theyre-sending/",
-  fireflyCrowd: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8262802",
 };
 
 const sizes = [
@@ -364,12 +363,12 @@ export default function LivingKoiPondArticle() {
               that cleanly, so the blur is painted into the wings.
             </li>
             <li>
-              <B>Fireflies.</B> They copy the Big Dipper, which makes{" "}
+              <B>Fireflies.</B> They copy the Big Dipper, a common type of
+              lightning bug that makes{" "}
               <A href={links.fireflies}>
                 a one-second flash about every five seconds
-              </A>{" "}
-              while tracing a J. Mine don’t flash together, because the
-              fireflies that do <A href={links.fireflyCrowd}>need a crowd</A>.
+              </A>
+              . It swoops as it glows, drawing the letter J in the air.
             </li>
           </List>
 
@@ -529,12 +528,6 @@ export default function LivingKoiPondArticle() {
                 How fireflies glow and what signals they’re sending
               </A>
               , NC State, 2019
-            </li>
-            <li>
-              <A href={links.fireflyCrowd}>
-                Self-organization in natural swarms of synchronous fireflies
-              </A>
-              , Sarfati, Hayes and Peleg, 2021
             </li>
             <li>
               <A href={links.aquarium}>
