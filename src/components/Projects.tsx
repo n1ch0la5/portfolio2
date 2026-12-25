@@ -46,10 +46,14 @@ function ProjectCard({ project }: { project: Project }) {
           {project.link && (
             <a
               href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(project.link.startsWith("/")
+                ? { "aria-label": `Read about ${project.title}` }
+                : {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    "aria-label": `Visit ${project.title}`,
+                  })}
               className="text-gray-500 transition-colors hover:text-blue-400"
-              aria-label={`Visit ${project.title}`}
             >
               <svg
                 className="h-5 w-5"

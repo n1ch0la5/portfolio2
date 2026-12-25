@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Forms</title>
+  </head>
+  <body>
+    <!-- Netlify reads this file at deploy to register the forms. The visible
+         form is in src/components/LaunchSignup.tsx. Field names must match. -->
+    <form name="koi-pond-launch" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="email" name="email" />
+      <input name="website" />
+    </form>
+  </body>
+</html>

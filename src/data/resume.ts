@@ -13,14 +13,14 @@ export const personalInfo = {
   headline:
     "I build web applications end to end, from the Laravel API to the Vue or React frontend.",
   tagline:
-    "Full-stack engineer with 17 years shipping web applications in Laravel, Vue, React, and Next.js.",
+    "Full-stack engineer with over 10 years shipping web applications in Laravel, Vue, React, and Next.js.",
   contact:
     "I'm open to full-time roles, contract work, and interesting projects. Email is the fastest way to reach me.",
 };
 
 export const about = {
   summary: [
-    "Seventeen years building web applications that developers want to work in and businesses can depend on, most of them for mortgage lenders. I work in Laravel and Vue, and in React and Next.js, and handle everything from the database and API to the interactive frontend.",
+    "I build web applications that developers want to work in and businesses can depend on, most of them for mortgage lenders. I work in Laravel and Vue, and in React and Next.js, and handle everything from the database and API to the interactive frontend.",
     "I'm a builder first. I use Claude Code and Codex daily in production code and own what ships. I'm most energized by teams that care about solid code and aren't afraid to challenge the status quo.",
   ],
 };
@@ -204,6 +204,16 @@ export const projects: Project[] = [
 ];
 
 export const sideProjects: Project[] = [
+  {
+    title: "Living Koi Pond",
+    description:
+      "A Roku screensaver that isn't a video. Six koi painted in Blender choose their own paths, the light follows the clock, and the whole app fits in 3.9 MB. I directed the build with Claude and wrote up how it works.",
+    tech: ["Roku", "Blender", "Claude"],
+    gradient: "from-teal-600 to-emerald-700",
+    link: "/articles/living-koi-pond",
+    image: "/images/koi-pond/pond-poster.webp",
+    badge: "In Development",
+  },
   {
     title: "Podwobble",
     description:

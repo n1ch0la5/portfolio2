@@ -36,7 +36,7 @@ export const variants: Record<string, Variant> = {
     headline:
       "I ship production web applications end to end and review AI-written code every day before it goes out.",
     summary: [
-      "Seventeen years building and shipping production web applications, owning features from the data model through the interface. I work in Next.js, React, Vue, and TypeScript on the frontend and Laravel and Node.js on the backend, with deep schema design experience in PostgreSQL and MySQL.",
+      "Over 10 years building and shipping production web applications, owning features from the data model through the interface. I work in Next.js, React, Vue, and TypeScript on the frontend and Laravel and Node.js on the backend, with deep schema design experience in PostgreSQL and MySQL.",
       "I review AI-generated code every day in Claude Code and Codex and catch the subtle failures before they ship, including an agent-written resolver that looked correct but skipped an ownership check and would have exposed one user's data to another. I helped set my team's written standards for agent work, and I explain technical judgment clearly in writing.",
     ],
     experience: {
@@ -54,7 +54,7 @@ export const variants: Record<string, Variant> = {
     headline:
       "I build internal tools for businesses where the data is confidential and access has to be locked down.",
     summary: [
-      "Seventeen years building internal tools and web applications for regulated businesses, mostly mortgage lenders. I've built single sign-on and role-based access across company systems, connected third-party platforms through their REST APIs, and designed the databases underneath.",
+      "Over 10 years building internal tools and web applications for regulated businesses, mostly mortgage lenders. I've built single sign-on and role-based access across company systems, connected third-party platforms through their REST APIs, and designed the databases underneath.",
       "I spent ten years as the go-to technology person at Total Mortgage, running the servers, fixing what broke, and working directly with non-technical staff to figure out what they needed. I build with Vue, React, Laravel, and Node.js on PostgreSQL and MySQL, and use Claude Code and Codex daily, reviewing everything they produce.",
     ],
     experience: {
@@ -77,7 +77,7 @@ export const variants: Record<string, Variant> = {
     headline:
       "I design, build, and launch software products, including LLM-powered features on the Anthropic and OpenAI APIs.",
     summary: [
-      "Seventeen years designing, building, and launching software products, including LLM-powered features built on the Anthropic and OpenAI APIs with tool calling, structured output, and vision-based document understanding. I work hands-on with AI models every day, reviewing and correcting model-produced output, and helped set my team's standards for how AI coding agents were used and checked.",
+      "Over 10 years designing, building, and launching software products, including LLM-powered features built on the Anthropic and OpenAI APIs with tool calling, structured output, and vision-based document understanding. I work hands-on with AI models every day, reviewing and correcting model-produced output, and helped set my team's standards for how AI coding agents were used and checked.",
       "I build internal tools that make teams faster, and I've owned architecture and technical direction as the lead of a development team. I work across TypeScript, React, Vue, Node.js, PHP, and SQL, with Python for scripting.",
     ],
     experience: {
