@@ -472,15 +472,41 @@ export default function LivingKoiPondArticle() {
           </p>
           <LaunchSignup email={personalInfo.email} />
           <p>
-            Until then, here are two hours of the pond in 4K, with lofi music.
+            Until then, here are two hours of the pond to put on your TV.
           </p>
           <a
             href={YOUTUBE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block border border-white/15 px-6 py-3 text-base font-semibold text-gray-200 transition-colors hover:border-white/30 hover:text-white"
+            className="group inline-flex max-w-full items-center border border-white/15 transition-colors hover:border-white/30"
           >
-            Watch it on YouTube
+            <span className="relative block w-36 shrink-0">
+              <Image
+                src={`${IMG}/youtube-thumb.webp`}
+                alt=""
+                width={432}
+                height={243}
+                className="h-auto w-full"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-center"
+              >
+                <span className="flex h-7 w-10 items-center justify-center bg-blue-600 text-white transition-colors group-hover:bg-blue-500">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                    <path d="M7 4v16l13-8z" />
+                  </svg>
+                </span>
+              </span>
+            </span>
+            <span className="block px-5 py-3">
+              <span className="block text-base font-semibold text-white">
+                Watch it on YouTube
+              </span>
+              <span className="mt-1 block font-mono text-xs text-gray-400">
+                2 hours · 4K · lofi music
+              </span>
+            </span>
           </a>
 
           <H2 id="about-me">About me</H2>
