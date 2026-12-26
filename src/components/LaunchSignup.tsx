@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 // Netlify Forms. The form is registered by public/__forms.html, so the form
 // name and field names here must match that file.
@@ -23,6 +24,7 @@ export default function LaunchSignup({ email }: { email: string }) {
         body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
       });
       setStatus(res.ok ? "done" : "error");
+      if (res.ok) trackEvent("launch_signup", { form: FORM_NAME });
     } catch {
       setStatus("error");
     }

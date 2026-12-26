@@ -164,7 +164,8 @@ export default function LivingKoiPondArticle() {
             </h1>
             <p className="mt-6 text-xl text-gray-400">{DESCRIPTION}</p>
             <p className="mt-6 font-mono text-sm text-gray-400">
-              <time dateTime="2026-12-25">Dec 25, 2026</time> · Nick Johnson
+              <time dateTime="2026-12-25">Dec 25, 2026</time> · Nick Johnson ·{" "}
+              <A href="#about-me">Open to remote roles</A>
             </p>
           </header>
 
@@ -475,7 +476,7 @@ export default function LivingKoiPondArticle() {
           )}
           <LaunchSignup email={personalInfo.email} />
 
-          <H2>About me</H2>
+          <H2 id="about-me">About me</H2>
           <p>
             I’m Nick Johnson, a senior full-stack engineer. I’ve spent over
             10 years building web applications, mostly with Laravel, PHP and Vue.
