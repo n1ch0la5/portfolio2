@@ -78,9 +78,9 @@ function A({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
-function H2({ children }: { children: React.ReactNode }) {
+function H2({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
-    <h2 className="pt-10 text-2xl font-bold text-white sm:text-3xl">
+    <h2 id={id} className="pt-10 text-2xl font-bold text-white sm:text-3xl">
       {children}
     </h2>
   );
@@ -453,7 +453,7 @@ export default function LivingKoiPondArticle() {
             until it’s due back.
           </p>
 
-          <H2>What’s next</H2>
+          <H2 id="whats-next">What’s next</H2>
           <p>
             Living Koi Pond runs on my own Roku. I still have to test it on the
             cheapest stick and on a 720p TV, which is where the constraint
