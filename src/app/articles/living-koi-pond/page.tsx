@@ -5,8 +5,7 @@ import Footer from "@/components/Footer";
 import LaunchSignup from "@/components/LaunchSignup";
 import { personalInfo } from "@/data/resume";
 
-// Paste the real link here. The YouTube button stays hidden until it has one.
-const YOUTUBE_URL = "";
+const YOUTUBE_URL = "https://youtu.be/uYbD5BOFrZ8";
 
 const TITLE = "My TV’s fish tank disappeared, so I built a living koi pond";
 const DESCRIPTION =
@@ -100,7 +99,7 @@ function Figure({
   caption,
   children,
 }: {
-  caption: string;
+  caption: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -169,7 +168,14 @@ export default function LivingKoiPondArticle() {
             </p>
           </header>
 
-          <Figure caption="Fifteen seconds of the pond. Two koi pass, circle and part.">
+          <Figure
+            caption={
+              <>
+                Fifteen seconds of the pond. Two koi pass, circle and part.{" "}
+                <A href={YOUTUBE_URL}>Watch two hours in 4K on YouTube</A>.
+              </>
+            }
+          >
             <ClipVideo
               src={`${IMG}/pond.mp4`}
               poster={`${IMG}/pond-poster.webp`}
@@ -464,17 +470,18 @@ export default function LivingKoiPondArticle() {
             It isn’t out yet. At release, the download link will appear on this
             page.
           </p>
-          {YOUTUBE_URL && (
-            <a
-              href={YOUTUBE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block border border-white/15 px-6 py-3 text-base font-semibold text-gray-200 transition-colors hover:border-white/30 hover:text-white"
-            >
-              Watch it on YouTube
-            </a>
-          )}
           <LaunchSignup email={personalInfo.email} />
+          <p>
+            Until then, here are two hours of the pond in 4K, with lofi music.
+          </p>
+          <a
+            href={YOUTUBE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block border border-white/15 px-6 py-3 text-base font-semibold text-gray-200 transition-colors hover:border-white/30 hover:text-white"
+          >
+            Watch it on YouTube
+          </a>
 
           <H2 id="about-me">About me</H2>
           <p>
