@@ -1,22 +1,26 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Analytics from "@/components/Analytics";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
+// The Latin subsets from Google Fonts, kept here so builds don't depend on Google.
+const bricolage = localFont({
+  src: "../fonts/BricolageGrotesque.woff2",
+  weight: "200 800",
   variable: "--font-bricolage",
 });
 
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const plexSans = localFont({
+  src: "../fonts/IBMPlexSans.woff2",
+  weight: "400 700",
   variable: "--font-plex-sans",
 });
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const plexMono = localFont({
+  src: [
+    { path: "../fonts/IBMPlexMono-400.woff2", weight: "400" },
+    { path: "../fonts/IBMPlexMono-500.woff2", weight: "500" },
+  ],
   variable: "--font-plex-mono",
 });
 

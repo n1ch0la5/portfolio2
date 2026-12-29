@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import ClipVideo from "@/components/ClipVideo";
+import FeedKoi from "@/components/FeedKoi";
 import Footer from "@/components/Footer";
 import LaunchSignup from "@/components/LaunchSignup";
+import ShareLinks from "@/components/ShareLinks";
 import { personalInfo } from "@/data/resume";
 
 const YOUTUBE_URL = "https://youtu.be/uYbD5BOFrZ8";
@@ -12,6 +14,8 @@ const DESCRIPTION =
   "Painted in Blender, taught to swim from fish science, and squeezed into 3.9 MB for Roku.";
 const PATH = "/articles/living-koi-pond";
 const IMG = "/images/koi-pond";
+// Bump the version when og.jpg changes, or link previews keep the old picture.
+const OG_IMAGE = `${IMG}/og.jpg?v=2`;
 
 export const metadata: Metadata = {
   title: `${TITLE} | Nick Johnson`,
@@ -23,10 +27,11 @@ export const metadata: Metadata = {
     url: PATH,
     type: "article",
     publishedTime: "2026-12-25",
+    modifiedTime: "2026-12-29",
     authors: ["Nick Johnson"],
     images: [
       {
-        url: `${IMG}/og.jpg`,
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "Koi swimming in a painted pond at golden hour",
@@ -37,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${IMG}/og.jpg`],
+    images: [OG_IMAGE],
   },
 };
 
@@ -59,9 +64,9 @@ const links = {
 
 const sizes = [
   ["Koi pictures", "2,601", "2.31 MB"],
-  ["All other pictures", "157", "1.10 MB"],
-  ["Code and settings", "about 1,650 lines of code", "0.05 MB"],
-  ["The package’s own file listing", "2,770 entries", "0.44 MB"],
+  ["All other pictures", "173", "1.23 MB"],
+  ["Code and settings", "about 2,200 lines of code", "0.06 MB"],
+  ["The package’s own file listing", "2,787 entries", "0.28 MB"],
 ];
 
 function A({ href, children }: { href: string; children: React.ReactNode }) {
@@ -163,7 +168,8 @@ export default function LivingKoiPondArticle() {
             </h1>
             <p className="mt-6 text-xl text-gray-400">{DESCRIPTION}</p>
             <p className="mt-6 font-mono text-sm text-gray-400">
-              <time dateTime="2026-12-25">Dec 25, 2026</time> · Nick Johnson ·{" "}
+              <time dateTime="2026-12-25">Dec 25, 2026</time> · Updated{" "}
+              <time dateTime="2026-12-29">Dec 29, 2026</time> · Nick Johnson ·{" "}
               <A href="#about-me">Open to remote roles</A>
             </p>
           </header>
@@ -171,15 +177,18 @@ export default function LivingKoiPondArticle() {
           <Figure
             caption={
               <>
-                Fifteen seconds of the pond. Two koi pass, circle and part.{" "}
-                <A href={YOUTUBE_URL}>Watch two hours in 4K on YouTube</A>.
+                Twenty seconds of the pond. Two koi pass, circle and part.{" "}
+                <A href={YOUTUBE_URL}>
+                  Watch two hours of an earlier version in 4K on YouTube
+                </A>
+                .
               </>
             }
           >
             <ClipVideo
               src={`${IMG}/pond.mp4`}
               poster={`${IMG}/pond-poster.webp`}
-              label="The pond at golden hour. Two koi circle each other while a butterfly koi swims past"
+              label="The pond at golden hour. A butterfly koi and a yellow koi circle each other over the stones"
               width={1280}
               height={720}
             />
@@ -304,7 +313,7 @@ export default function LivingKoiPondArticle() {
             <ClipVideo
               src={`${IMG}/before-after.mp4`}
               poster={`${IMG}/before-after-poster.webp`}
-              label="Left, the first koi alone on a blurry floor. Right, the pond now, with two koi circling"
+              label="Left, the first koi alone on a blurry floor. Right, the pond now, with a butterfly koi and a yellow koi circling"
               width={1440}
               height={720}
             />
@@ -324,7 +333,7 @@ export default function LivingKoiPondArticle() {
             <B>They beat, then glide.</B> Koi give a few strokes and coast. One
             study of koi <A href={links.glide}>estimated a 45% energy saving</A>{" "}
             from swimming that way. My koi beat for about three seconds, then
-            glide for about four. The rest between strokes is what makes the
+            glide for six or seven. The rest between strokes is what makes the
             pond calm.
           </p>
           <p>
@@ -342,9 +351,9 @@ export default function LivingKoiPondArticle() {
           <Figure caption="One koi’s nine options at a single moment. It took the yellow one.">
             <Picture
               file="nine-curves.webp"
-              alt="A black and white koi with nine curves drawn ahead of it, one highlighted in yellow"
-              width={1600}
-              height={900}
+              alt="A red and white butterfly koi with nine curves drawn ahead of it, one highlighted in yellow"
+              width={1920}
+              height={1080}
             />
           </Figure>
 
@@ -416,6 +425,58 @@ export default function LivingKoiPondArticle() {
             swaps, and the new one caused none.
           </p>
 
+          <H2>Making it deeper</H2>
+          <p>
+            Once the fish held together, the pond around them started to look
+            flat.
+          </p>
+          <p>
+            So the floor now falls away, from pale stones on the left to dark
+            water on the right. The app keeps a small map of depths, 17 squares
+            by 10. The koi, their shadows and the light all follow it. Over the
+            stones, the koi stay bright and near the surface. Over the deep end,
+            they can sink and fade.
+          </p>
+
+          <Figure
+            caption={
+              <>
+                The pond when I first published this, and four days later.
+                <span className="sm:hidden"> Swipe to compare.</span>
+              </>
+            }
+          >
+            {/* On a phone the two halves are too small to compare, so it scrolls sideways. */}
+            <div
+              role="group"
+              aria-label="Before and after picture"
+              tabIndex={0}
+              className="overflow-x-auto"
+            >
+              <div className="w-[40rem] sm:w-auto">
+                <Picture
+                  file="old-and-new.webp"
+                  alt="Two views of the pond at golden hour. On the left, an even floor of stones. On the right, stones that fall away into dark water"
+                  width={2000}
+                  height={610}
+                />
+              </div>
+            </div>
+          </Figure>
+
+          <p>
+            The new water came with a bug I could only see on my TV: bands in
+            the dark corner. Close to black, a screen has very few shades to
+            work with, so a faint haze of reflected sky broke into steps. Rain
+            gave it away. When a shower hid the reflection, the bands went too.
+            I took the haze out and kept only the bright glints.
+          </p>
+          <p>
+            I slowed the pond down as well. The koi glide for longer and stay
+            for longer, and about every five minutes everything goes quiet for a
+            minute or so.
+          </p>
+
           <H2>Fitting it in</H2>
           <table className="w-full border-collapse text-left text-base">
             <thead>
@@ -438,22 +499,24 @@ export default function LivingKoiPondArticle() {
               <tr className="font-semibold text-white">
                 <th scope="row" colSpan={2} className="py-3 pr-4">Whole app</th>
                 <td className="whitespace-nowrap py-3 text-right font-mono text-sm">
-                  3.90 MB
+                  3.87 MB
                 </td>
               </tr>
             </tbody>
           </table>
           <p>
             The file listing surprised me. Cutting koi into thousands of tiny
-            pictures means paying for thousands of file names, and that costs
-            nine times as much as the code.
+            pictures means paying for thousands of file names. It used to take
+            0.44 MB. Shortening one folder name and dropping some hidden extras
+            cut it by more than a third, and it still costs over four times as
+            much as the code.
           </p>
           <p>
             Three things kept it under the limit. One set of art covers dawn,
             noon, dusk and night. Each koi has one tail painting, turned ahead
             of time to each heading, which takes less room and never flickers.
-            And the light on the water is soft, so I squeeze it harder than the
-            koi.
+            And the pond floor is mostly in shadow, so I squeeze it harder than
+            the koi.
           </p>
           <p>
             To save power, a koi that swims out of view stops being calculated
@@ -472,7 +535,7 @@ export default function LivingKoiPondArticle() {
           </p>
           <LaunchSignup email={personalInfo.email} />
           <p>
-            Until then, here are two hours of the pond to put on your TV.
+            Until then, here are two hours of an earlier version to put on your TV.
           </p>
           <a
             href={YOUTUBE_URL}
@@ -508,6 +571,16 @@ export default function LivingKoiPondArticle() {
               </span>
             </span>
           </a>
+
+          <section aria-label="Feed the koi or share" className="pt-10">
+            <p className="font-semibold text-white">
+              Thanks for reading. If you liked it, feed the koi or share it.
+            </p>
+            <div className="mt-4 flex flex-col gap-4 border-y border-white/15 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <FeedKoi />
+              <ShareLinks url={`https://nicksjohnson.com${PATH}`} title={TITLE} />
+            </div>
+          </section>
 
           <H2 id="about-me">About me</H2>
           <p>
