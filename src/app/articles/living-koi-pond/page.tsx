@@ -15,7 +15,7 @@ const DESCRIPTION =
 const PATH = "/articles/living-koi-pond";
 const IMG = "/images/koi-pond";
 // Bump the version when og.jpg changes, or link previews keep the old picture.
-const OG_IMAGE = `${IMG}/og.jpg?v=2`;
+const OG_IMAGE = `${IMG}/og.jpg?v=3`;
 
 export const metadata: Metadata = {
   title: `${TITLE} | Nick Johnson`,
@@ -63,10 +63,10 @@ const links = {
 };
 
 const sizes = [
-  ["Koi pictures", "2,601", "2.31 MB"],
-  ["All other pictures", "173", "1.23 MB"],
-  ["Code and settings", "about 2,200 lines of code", "0.06 MB"],
-  ["The package’s own file listing", "2,787 entries", "0.28 MB"],
+  ["Koi pictures", "2,585", "2.39 MB"],
+  ["All other pictures", "173", "1.20 MB"],
+  ["Code and settings", "about 2,300 lines of code", "0.06 MB"],
+  ["The package’s own file listing", "2,771 entries", "0.27 MB"],
 ];
 
 function A({ href, children }: { href: string; children: React.ReactNode }) {
@@ -177,7 +177,7 @@ export default function LivingKoiPondArticle() {
           <Figure
             caption={
               <>
-                Twenty seconds of the pond. Two koi pass, circle and part.{" "}
+                Seventeen seconds of the pond. Two koi pass, circle and part.{" "}
                 <A href={YOUTUBE_URL}>
                   Watch two hours of an earlier version in 4K on YouTube
                 </A>
@@ -188,7 +188,7 @@ export default function LivingKoiPondArticle() {
             <ClipVideo
               src={`${IMG}/pond.mp4`}
               poster={`${IMG}/pond-poster.webp`}
-              label="The pond at golden hour. A butterfly koi and a yellow koi circle each other over the stones"
+              label="The pond at golden hour. A yellow koi and a spotted koi circle each other while a butterfly koi swims past"
               width={1280}
               height={720}
             />
@@ -314,7 +314,7 @@ export default function LivingKoiPondArticle() {
             <ClipVideo
               src={`${IMG}/before-after.mp4`}
               poster={`${IMG}/before-after-poster.webp`}
-              label="Left, the first koi alone on a blurry floor. Right, the pond now, with a butterfly koi and a yellow koi circling"
+              label="Left, the first koi alone on a blurry floor. Right, the pond now, with two koi circling below a butterfly koi"
               width={1440}
               height={720}
             />
@@ -402,7 +402,7 @@ export default function LivingKoiPondArticle() {
             it back.
           </p>
           <p>
-            The fix was to stop slanting. Each koi is now 15 soft pieces, or 25
+            The fix was to stop slanting. Each koi is now 15 soft pieces, or 21
             for the long-finned butterfly koi. They only turn and stretch, and
             each one fades into its neighbors, so there is
             no joint left to open.
@@ -500,7 +500,7 @@ export default function LivingKoiPondArticle() {
               <tr className="font-semibold text-white">
                 <th scope="row" colSpan={2} className="py-3 pr-4">Whole app</th>
                 <td className="whitespace-nowrap py-3 text-right font-mono text-sm">
-                  3.87 MB
+                  3.93 MB
                 </td>
               </tr>
             </tbody>
