@@ -218,7 +218,8 @@ export default function LivingKoiPondArticle() {
             house.
           </p>
           <p>
-            I’m a web developer, not a graphics programmer or an artist. I
+            I’ve spent most of my career on web applications, so graphics,
+            animation and TV hardware were all new to me. I
             designed Living Koi Pond and built it with Claude, an AI coding
             tool, which I used to help write the Blender scripts and the code. I
             mocked up the look and tested build after build on my own TV until
@@ -546,7 +547,7 @@ export default function LivingKoiPondArticle() {
             <span className="relative block w-36 shrink-0">
               <Image
                 src={`${IMG}/youtube-thumb.webp`}
-                alt=""
+                alt="Living Koi Pond: two-hour 4K video on YouTube"
                 width={432}
                 height={243}
                 className="h-auto w-full"
@@ -585,7 +586,8 @@ export default function LivingKoiPondArticle() {
           <H2 id="about-me">About me</H2>
           <p>
             I’m Nick Johnson, a senior full-stack engineer. I’ve spent over
-            10 years building web applications, mostly with Laravel, PHP and Vue.
+            10 years building web applications, working in TypeScript, Vue and
+            React, with a long history in Laravel and PHP.
           </p>
           <p>
             This project is a fair sample of how I work. I took on a
