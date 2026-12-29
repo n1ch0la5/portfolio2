@@ -6,8 +6,7 @@ import { trackEvent } from "@/lib/analytics";
 const ENDPOINT = "/api/koi";
 const STORAGE_KEY = "koi-fed";
 const MAX_FEEDS = 10;
-// The total stays hidden until it reaches this, so a new article doesn't look unread.
-const SHOW_TOTAL_FROM = 24;
+const FULL_MESSAGE_MS = 2000;
 
 function readFed(): number {
   try {
@@ -29,11 +28,13 @@ export default function FeedKoi() {
   const [total, setTotal] = useState<number | null>(null);
   const [fed, setFed] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [showFull, setShowFull] = useState(false);
   // Changes on every tap, which restarts the animation.
   const [tap, setTap] = useState(0);
   const fedRef = useRef(0);
   const unsent = useRef(0);
   const timer = useRef<number | undefined>(undefined);
+  const fullTimer = useRef<number | undefined>(undefined);
 
   // Taps are gathered up and sent together.
   const send = useCallback(async () => {
@@ -71,12 +72,23 @@ export default function FeedKoi() {
     window.addEventListener("pagehide", send);
     return () => {
       window.removeEventListener("pagehide", send);
+      window.clearTimeout(fullTimer.current);
       send();
     };
   }, [send]);
 
+  // Shows for a moment, then the count comes back.
+  function flashFull() {
+    setShowFull(true);
+    window.clearTimeout(fullTimer.current);
+    fullTimer.current = window.setTimeout(() => setShowFull(false), FULL_MESSAGE_MS);
+  }
+
   function feed() {
-    if (fedRef.current >= MAX_FEEDS) return;
+    if (fedRef.current >= MAX_FEEDS) {
+      flashFull();
+      return;
+    }
     fedRef.current += 1;
     unsent.current += 1;
     saveFed(fedRef.current);
@@ -84,17 +96,17 @@ export default function FeedKoi() {
     setFailed(false);
     setTotal((t) => (t === null ? t : t + 1));
     setTap((t) => t + 1);
+    if (fedRef.current >= MAX_FEEDS) flashFull();
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(send, 800);
   }
 
   const full = fed >= MAX_FEEDS;
-  const showTotal = total !== null && total >= SHOW_TOTAL_FROM;
-  const totalText = showTotal ? `Fed ${total.toLocaleString("en-US")} times` : "";
-  let note = totalText;
+  let note = "";
   if (failed) note = "That didn’t go through. Try again?";
-  else if (full) note = `The koi are full. ${totalText || "Thanks."}`;
-  else if (fed && !showTotal) note = "Thanks, they liked that";
+  else if (showFull) note = "The koi are full";
+  else if (total !== null)
+    note = `Fed ${total.toLocaleString("en-US")} ${total === 1 ? "time" : "times"}`;
 
   return (
     <div className="flex items-center gap-4">
