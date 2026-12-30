@@ -7,7 +7,7 @@ import LaunchSignup from "@/components/LaunchSignup";
 import ShareLinks from "@/components/ShareLinks";
 import { personalInfo } from "@/data/resume";
 
-const YOUTUBE_URL = "https://youtu.be/uYbD5BOFrZ8";
+const YOUTUBE_URL = "https://youtu.be/MNW8mP1bn0I";
 
 const TITLE = "My TV’s fish tank disappeared, so I built a living koi pond";
 const DESCRIPTION =
@@ -179,7 +179,7 @@ export default function LivingKoiPondArticle() {
               <>
                 Seventeen seconds of the pond. Two koi pass, circle and part.{" "}
                 <A href={YOUTUBE_URL}>
-                  Watch two hours of an earlier version in 4K on YouTube
+                  Watch two hours of the pond at dusk in 4K on YouTube
                 </A>
                 .
               </>
@@ -536,7 +536,7 @@ export default function LivingKoiPondArticle() {
           </p>
           <LaunchSignup email={personalInfo.email} />
           <p>
-            Until then, here are two hours of an earlier version to put on your TV.
+            Until then, here are two hours of the pond at dusk to put on your TV.
           </p>
           <a
             href={YOUTUBE_URL}
@@ -554,7 +554,7 @@ export default function LivingKoiPondArticle() {
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 flex items-center justify-center"
+                className="absolute bottom-1 left-1"
               >
                 <span className="flex h-7 w-10 items-center justify-center bg-blue-600 text-white transition-colors group-hover:bg-blue-500">
                   <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
@@ -568,7 +568,7 @@ export default function LivingKoiPondArticle() {
                 Watch it on YouTube
               </span>
               <span className="mt-1 block font-mono text-xs text-gray-400">
-                2 hours · 4K · lofi music
+                2 hours · 4K · rain and ambient music
               </span>
             </span>
           </a>
